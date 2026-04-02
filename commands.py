@@ -15,6 +15,8 @@ async def statistic(update:Update, context:ContextTypes.DEFAULT_TYPE):
     end_date = datetime.datetime.strptime(END_DATE, '%Y-%m-%d')
     remain_days = end_date - current_date
     used_days = current_date - fetch_first_date()
+    print('used days: ', used_days)
+    print('first data: ', fetch_first_date())
     all_days = end_date - fetch_first_date()
 
     await update.message.reply_text(text=f'{fetch_num_read() * 100 // fetch_num_all()}% passed\n'
@@ -33,7 +35,9 @@ async def inline_button_handler(update:Update, context:ContextTypes.DEFAULT_TYPE
         end_date = datetime.datetime.strptime(END_DATE, '%Y-%m-%d')
         remain_days = end_date - current_date
         used_days = current_date - fetch_first_date()
-        all_days = fetch_first_date() - end_date
+        print('used days: ', used_days)
+        print('first data: ', fetch_first_date())
+        all_days = end_date - fetch_first_date()
 
         await query.edit_message_text(text=f'{fetch_num_read() * 100 // fetch_num_all()}% passed\n'
                                              f'{used_days.days * 100 / all_days.days}% days used\n'
