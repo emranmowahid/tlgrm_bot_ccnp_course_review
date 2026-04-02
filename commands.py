@@ -16,6 +16,7 @@ async def statistic(update:Update, context:ContextTypes.DEFAULT_TYPE):
     remain_days = end_date - current_date
     used_days = current_date - fetch_first_date()
     print('used days: ', used_days)
+    print('current date: ', current_date)
     print('first data: ', fetch_first_date())
     all_days = end_date - fetch_first_date()
 
@@ -36,6 +37,7 @@ async def inline_button_handler(update:Update, context:ContextTypes.DEFAULT_TYPE
         remain_days = end_date - current_date
         used_days = current_date - fetch_first_date()
         print('used days: ', used_days)
+        print('current date: ', current_date)
         print('first data: ', fetch_first_date())
         all_days = end_date - fetch_first_date()
 
