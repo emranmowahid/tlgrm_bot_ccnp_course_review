@@ -18,7 +18,7 @@ def main():
     app.add_handler(CommandHandler('statistic', statistic))
     app.add_handler(CallbackQueryHandler(inline_button_handler))
     job_queue = app.job_queue
-    job_queue.run_daily(daily_message, time(hour=6, minute=0))
+    job_queue.run_daily(daily_message, time(hour=1, minute=0))
     app.run_polling()
 
 main()
